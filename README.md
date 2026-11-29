@@ -187,7 +187,9 @@ aws bedrock list-inference-profiles --profile <プロファイル名> --region a
 
 ## LLM評価ハーネス (複数モデルの性能・品質比較)
 
-`evaluation/runner.py`は、`datasets/questions.json`に用意した質問を複数のBedrockモデルへ送り、応答時間・推定コスト・正答率(客観問題)を自動計測するスクリプトです。
+`evaluation/runner.py`は、`datasets/questions.json`に用意した質問を複数のBedrockモデルへ送り、応答時間・推定コスト・正答率(客観問題)・形式指示の遵守率を自動計測するスクリプトです。
+
+形式指示の遵守率は、`datasets/questions.json`で`"strict_format": true`を付けた問題(「数字のみで答えて」等)について、回答が正解キーワードそのものだけで返ってきた割合です。内容が正解でも、説明文を付け足すと「指示を守れていない」と判定されます。
 
 ### 無料のモック実行(動作確認・開発用)
 

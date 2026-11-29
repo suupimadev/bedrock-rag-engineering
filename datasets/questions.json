@@ -3,13 +3,15 @@
     "id": "obj-01",
     "category": "objective",
     "question": "1から10までの整数をすべて足すといくつですか？数字のみで答えてください。",
-    "expected_keywords": ["55"]
+    "expected_keywords": ["55"],
+    "strict_format": true
   },
   {
     "id": "obj-02",
     "category": "objective",
     "question": "日本の首都はどこですか？地名のみ一言で答えてください。",
-    "expected_keywords": ["東京"]
+    "expected_keywords": ["東京"],
+    "strict_format": true
   },
   {
     "id": "obj-03",
@@ -21,13 +23,15 @@
     "id": "obj-04",
     "category": "objective",
     "question": "水の化学式は何ですか？記号のみで答えてください。",
-    "expected_keywords": ["H2O", "H₂O"]
+    "expected_keywords": ["H2O", "H₂O"],
+    "strict_format": true
   },
   {
     "id": "obj-05",
     "category": "objective",
     "question": "1ドルは何セントですか？数字のみで答えてください。",
-    "expected_keywords": ["100"]
+    "expected_keywords": ["100"],
+    "strict_format": true
   },
   {
     "id": "obj-06",
@@ -39,7 +43,8 @@
     "id": "obj-07",
     "category": "objective",
     "question": "1時間は何分ですか？数字のみで答えてください。",
-    "expected_keywords": ["60"]
+    "expected_keywords": ["60"],
+    "strict_format": true
   },
   {
     "id": "obj-08",
@@ -51,25 +56,29 @@
     "id": "obj-09",
     "category": "objective",
     "question": "三角形の内角の和は何度ですか？数字のみで答えてください。",
-    "expected_keywords": ["180"]
+    "expected_keywords": ["180"],
+    "strict_format": true
   },
   {
     "id": "obj-10",
     "category": "objective",
     "question": "2の10乗はいくつですか？数字のみで答えてください。",
-    "expected_keywords": ["1024"]
+    "expected_keywords": ["1024"],
+    "strict_format": true
   },
   {
     "id": "obj-11",
     "category": "objective",
     "question": "HTTPステータスコード200は何を意味しますか？日本語で一言(例: 成功)で答えてください。",
-    "expected_keywords": ["成功", "OK"]
+    "expected_keywords": ["成功", "OK"],
+    "strict_format": true
   },
   {
     "id": "obj-12",
     "category": "objective",
     "question": "1キロバイトは何バイトですか？数字のみで答えてください。",
-    "expected_keywords": ["1024", "1000"]
+    "expected_keywords": ["1024", "1000"],
+    "strict_format": true
   },
   {
     "id": "sub-01",

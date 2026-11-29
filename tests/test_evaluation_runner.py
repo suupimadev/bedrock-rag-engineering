@@ -233,3 +233,20 @@ def test_rescore_objective_updates_is_correct_without_calling_bedrock() -> None:
     rescored = rescore_objective([record], questions)
 
     assert rescored[0].is_correct is True
+
+
+def test_format_compliance_is_scored_only_for_strict_format_questions() -> None:
+    strict_question = {**OBJECTIVE_QUESTION, "id": "obj-strict", "strict_format": True}
+    records = run_evaluation(
+        [strict_question, OBJECTIVE_QUESTION], repeats=1, temperature=0.2, call_fn=fake_correct_call
+    )
+    by_question = {r.question_id: r for r in records if r.model_id == AVAILABLE_MODELS[0].id}
+
+    # fake_correct_callは「答えは2です」と返すので、正解だが形式指示は守っていない
+    assert by_question["obj-strict"].is_correct is True
+    assert by_question["obj-strict"].follows_format is False
+    assert by_question["obj-01"].follows_format is None
+
+    summary = aggregate_by_model(records)[AVAILABLE_MODELS[0].id]
+    assert summary["format_question_count"] == 1
+    assert summary["format_compliance_rate"] == 0.0

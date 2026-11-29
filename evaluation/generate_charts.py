@@ -37,7 +37,7 @@ def make_objective_chart(summary: dict, output_path: Path) -> None:
     models = _ordered_models(summary)
     labels = [DISPLAY_NAMES[m] for m in models]
 
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+    fig, axes = plt.subplots(1, 4, figsize=(16, 4))
 
     avg_ms = [summary[m]["avg_duration_ms"] for m in models]
     axes[0].bar(labels, avg_ms, color=COLORS)
@@ -49,9 +49,14 @@ def make_objective_chart(summary: dict, output_path: Path) -> None:
     axes[1].set_title("正答率(%)")
     axes[1].set_ylim(0, 100)
 
+    compliance = [summary[m]["format_compliance_rate"] * 100 for m in models]
+    axes[2].bar(labels, compliance, color=COLORS)
+    axes[2].set_title("形式指示の遵守率(%)")
+    axes[2].set_ylim(0, 100)
+
     cost = [summary[m]["total_estimated_cost_usd"] for m in models]
-    axes[2].bar(labels, cost, color=COLORS)
-    axes[2].set_title("合計推定コスト(USD)")
+    axes[3].bar(labels, cost, color=COLORS)
+    axes[3].set_title("合計推定コスト(USD)")
 
     fig.suptitle("客観問題12問の比較")
     fig.tight_layout()

@@ -11,7 +11,7 @@ from typing import Callable, Optional
 
 from app.bedrock_client import BedrockInvocationError, ChatResult, converse_with_bedrock
 from app.models import AVAILABLE_MODELS, ModelInfo, is_model_allowed
-from evaluation.scoring import score_objective
+from evaluation.scoring import score_format_compliance, score_objective
 
 # 事故防止のためのハードリミット(ユーザー承認済みの値)
 MAX_QUESTIONS = 30
@@ -44,6 +44,8 @@ class EvalRecord:
     rubric_accuracy: Optional[int] = None
     rubric_completeness: Optional[int] = None
     rubric_clarity: Optional[int] = None
+    # 「数字のみで答えて」等の形式指示がある問題で、指示どおりの形式で答えたか(指示のない問題はNone)
+    follows_format: Optional[bool] = None
 
 
 def load_questions(path: Path) -> list[dict]:
@@ -113,8 +115,11 @@ def run_evaluation(
                     continue
 
                 is_correct: Optional[bool] = None
+                follows_format: Optional[bool] = None
                 if question["category"] == "objective":
                     is_correct = score_objective(result.reply, question["expected_keywords"])
+                    if question.get("strict_format"):
+                        follows_format = score_format_compliance(result.reply, question["expected_keywords"])
 
                 records.append(
                     EvalRecord(
@@ -130,6 +135,7 @@ def run_evaluation(
                         estimated_cost_usd=result.estimated_cost_usd,
                         is_correct=is_correct,
                         error=None,
+                        follows_format=follows_format,
                     )
                 )
 
@@ -154,6 +160,8 @@ def aggregate_by_model(records: list[EvalRecord]) -> dict[str, dict]:
         durations = [r.bedrock_duration_ms for r in success_records]
         objective_records = [r for r in success_records if r.category == "objective"]
         correct_count = sum(1 for r in objective_records if r.is_correct)
+        format_records = [r for r in objective_records if r.follows_format is not None]
+        format_ok_count = sum(1 for r in format_records if r.follows_format)
         costs = [r.estimated_cost_usd for r in success_records if r.estimated_cost_usd is not None]
         error_count = len(model_records) - len(success_records)
 
@@ -165,6 +173,8 @@ def aggregate_by_model(records: list[EvalRecord]) -> dict[str, dict]:
             "p95_duration_ms": percentile(durations, 0.95),
             "objective_question_count": len(objective_records),
             "accuracy": (correct_count / len(objective_records)) if objective_records else None,
+            "format_question_count": len(format_records),
+            "format_compliance_rate": (format_ok_count / len(format_records)) if format_records else None,
             "total_estimated_cost_usd": sum(costs) if costs else None,
         }
     return summary
@@ -222,6 +232,7 @@ def load_records_from_csv(path: Path) -> list[EvalRecord]:
                     rubric_accuracy=_optional_int(row.get("rubric_accuracy", "")),
                     rubric_completeness=_optional_int(row.get("rubric_completeness", "")),
                     rubric_clarity=_optional_int(row.get("rubric_clarity", "")),
+                    follows_format=_optional_bool(row.get("follows_format", "")),
                 )
             )
     return records
@@ -229,10 +240,16 @@ def load_records_from_csv(path: Path) -> list[EvalRecord]:
 
 def rescore_objective(records: list[EvalRecord], questions: list[dict]) -> list[EvalRecord]:
     """保存済みの回答を、現在の採点ロジックで採点し直す(Bedrockは呼ばない)。"""
-    expected = {q["id"]: q["expected_keywords"] for q in questions if q["category"] == "objective"}
+    objective = {q["id"]: q for q in questions if q["category"] == "objective"}
     for record in records:
-        if record.error is None and record.question_id in expected:
-            record.is_correct = score_objective(record.reply, expected[record.question_id])
+        if record.error is None and record.question_id in objective:
+            question = objective[record.question_id]
+            record.is_correct = score_objective(record.reply, question["expected_keywords"])
+            record.follows_format = (
+                score_format_compliance(record.reply, question["expected_keywords"])
+                if question.get("strict_format")
+                else None
+            )
     return records
 
 

@@ -20,6 +20,15 @@ def normalize_text(text: str) -> str:
     return text.strip().lower().replace(" ", "").replace("　", "")
 
 
+def score_format_compliance(reply: str, expected_keywords: list[str]) -> bool:
+    """「数字のみで答えて」のような形式指示を守ったかを判定する。
+
+    正解キーワードを含むだけでなく、回答全体が正解キーワードそのもの(末尾の句点は許容)であることを求める。
+    """
+    normalized_reply = normalize_text(reply).rstrip("。.")
+    return any(normalized_reply == normalize_text(keyword) for keyword in expected_keywords)
+
+
 def score_objective(reply: str, expected_keywords: list[str]) -> bool:
     """客観問題を自動採点する。
 
