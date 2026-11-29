@@ -37,7 +37,7 @@ Amazon Bedrock・Docker・Terraformを学びながら、生成AI/RAG（Retrieval
    - RAGの評価指標設計・実装（evaluation/配下）
    - 評価結果の記録・比較（results/配下）
 6. **発信フェーズ**
-   - 技術記事の執筆・公開（docs/配下に下書きを管理）
+   - 技術記事の執筆・公開（下書きは手元で管理し、Qiitaで公開。記事で使う図やグラフはdocs/配下に置く）
 
 ## ディレクトリ構造
 
@@ -49,7 +49,7 @@ bedrock-rag-engineering/
 ├── rag/                   # RAGパイプライン（取り込み・検索・生成ロジック）
 ├── evaluation/            # 複数LLMモデルの性能・品質比較用評価ハーネス
 ├── datasets/              # 評価用の質問セット(datasets/questions.json)とルーブリック採点基準
-├── docs/                  # 技術記事の下書き・設計ドキュメント
+├── docs/                  # 記事で使う図・グラフ、設計ドキュメント
 ├── results/               # 評価結果・実験ログ
 ├── tests/                 # テストコード
 ├── .github/workflows/     # GitHub Actions CI/CD定義

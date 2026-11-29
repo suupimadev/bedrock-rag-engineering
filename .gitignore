@@ -77,5 +77,5 @@ results/*
 !results/eval_20261114-143554_summary.json
 
 # ==== 記事の下書き(公開はQiita上で行うため、リポジトリでは管理しない) ====
-docs/articles/article-02.md
-docs/articles/article-02.qiita-payload.json
+docs/articles/article-*.md
+docs/articles/*.qiita-payload.json
