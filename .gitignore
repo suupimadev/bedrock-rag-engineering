@@ -68,10 +68,14 @@ datasets/*
 !datasets/rubric.md
 results/*
 !results/.gitkeep
-# 記事(docs/articles/article-02.md)の出典として公開する評価結果のみ
+# Qiita記事(第2弾)の出典として公開する評価結果のみ
 !results/eval_20261103-101202_records.csv
 !results/eval_20261103-101202_summary.json
 !results/eval_20261103-101202_rescored_records.csv
 !results/eval_20261103-101202_rescored_summary.json
 !results/eval_20261114-143554_records.csv
 !results/eval_20261114-143554_summary.json
+
+# ==== 記事の下書き(公開はQiita上で行うため、リポジトリでは管理しない) ====
+docs/articles/article-02.md
+docs/articles/article-02.qiita-payload.json
