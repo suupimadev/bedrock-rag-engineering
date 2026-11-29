@@ -51,12 +51,12 @@ def make_objective_chart(summary: dict, output_path: Path) -> None:
 
     compliance = [summary[m]["format_compliance_rate"] * 100 for m in models]
     axes[2].bar(labels, compliance, color=COLORS)
-    axes[2].set_title("形式指示の遵守率(%)")
+    axes[2].set_title("形の指示を守れた割合(%)")
     axes[2].set_ylim(0, 100)
 
     cost = [summary[m]["total_estimated_cost_usd"] for m in models]
     axes[3].bar(labels, cost, color=COLORS)
-    axes[3].set_title("合計推定コスト(USD)")
+    axes[3].set_title("料金の見積もり・合計(USD)")
 
     fig.suptitle("客観問題12問の比較")
     fig.tight_layout()
@@ -77,9 +77,9 @@ def make_rubric_speed_cost_chart(summary: dict, output_path: Path) -> None:
 
     cost = [summary[m]["total_estimated_cost_usd"] for m in models]
     axes[1].bar(labels, cost, color=COLORS)
-    axes[1].set_title("合計推定コスト(USD)")
+    axes[1].set_title("料金の見積もり・合計(USD)")
 
-    fig.suptitle("ルーブリック問題8問の速度・コスト比較")
+    fig.suptitle("ルーブリック問題8問の応答時間と料金の比較")
     fig.tight_layout()
     fig.savefig(output_path, dpi=150)
     plt.close(fig)
@@ -102,7 +102,7 @@ def make_rubric_quality_chart(rubric_summary: dict, output_path: Path) -> None:
     ax.set_xticklabels(labels)
     ax.set_ylim(0, 5)
     ax.set_ylabel("点(5点満点)")
-    ax.set_title("ルーブリック問題8問の品質スコア(AI下書き+人間レビュー採点)")
+    ax.set_title("ルーブリック問題8問の採点結果(AIの下書きを人が確認)")
     legend = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3, frameon=False)
     fig.tight_layout()
     fig.savefig(output_path, dpi=150, bbox_extra_artists=(legend,), bbox_inches="tight")
